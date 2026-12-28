@@ -1,0 +1,903 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aravind - Aspiring Data Analyst and AI/ML Developer. Explore my projects, skills and experience.">
+  <title>Aravind | Data Analyst & AI/ML Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080d18;
+      --surface: #101827;
+      --surface2: #151f31;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #4f8cff;
+      --cyan: #38d9ff;
+      --border: rgba(148,163,184,.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .gradient {
+      background: linear-gradient(100deg, #4f8cff, #38d9ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Navigation */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,13,24,.88);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--muted);
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .menu-btn {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      right: -100px;
+      top: 60px;
+      background: #2563eb;
+      opacity: .12;
+      filter: blur(120px);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 780px;
+      padding: 90px 0;
+    }
+
+    .availability {
+      display: inline-block;
+      border: 1px solid rgba(56,217,255,.3);
+      color: var(--cyan);
+      padding: 7px 15px;
+      border-radius: 30px;
+      font-size: 12px;
+      margin-bottom: 25px;
+      background: rgba(56,217,255,.05);
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(43px, 7vw, 76px);
+      line-height: 1.12;
+      margin-bottom: 20px;
+      letter-spacing: -2px;
+    }
+
+    .hero h2 {
+      color: var(--muted);
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 23px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      transition: .3s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(100deg, #2563eb, #38bdf8);
+      color: white;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(37,99,235,.2);
+    }
+
+    /* Common sections */
+
+    section {
+      padding: 90px 0;
+      scroll-margin-top: 70px;
+    }
+
+    .section-heading {
+      margin-bottom: 40px;
+    }
+
+    .section-heading span {
+      color: var(--cyan);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 700;
+    }
+
+    .section-heading h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(30px, 5vw, 43px);
+      margin-top: 8px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 35px;
+    }
+
+    .about-text, .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 30px;
+      border-radius: 15px;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .info-card h3 {
+      margin-bottom: 15px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .info-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 10px 0;
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 25px;
+      transition: .3s;
+    }
+
+    .skill-card:hover, .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56,217,255,.4);
+    }
+
+    .skill-card .symbol {
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .skill-card h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Experience */
+
+    .timeline {
+      border-left: 2px solid rgba(79,140,255,.5);
+      padding-left: 30px;
+      margin-left: 8px;
+    }
+
+    .experience-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 25px;
+      margin-bottom: 23px;
+      position: relative;
+    }
+
+    .experience-card::before {
+      content: "";
+      position: absolute;
+      left: -39px;
+      top: 30px;
+      width: 14px;
+      height: 14px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 15px var(--cyan);
+    }
+
+    .experience-card h3 {
+      font-size: 19px;
+    }
+
+    .experience-card .company {
+      color: var(--cyan);
+      font-size: 13px;
+      margin: 5px 0 12px;
+    }
+
+    .experience-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 28px;
+      transition: .3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-number {
+      color: var(--cyan);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .project-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tags span {
+      background: rgba(79,140,255,.1);
+      border: 1px solid rgba(79,140,255,.2);
+      color: #91b9ff;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 20px;
+    }
+
+    .project-link {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: auto;
+    }
+
+    /* Certificates */
+
+    .cert-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .cert-card {
+      padding: 22px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .cert-card h3 {
+      font-size: 15px;
+      margin-bottom: 7px;
+    }
+
+    .cert-card p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Contact */
+
+    .contact-box {
+      background: linear-gradient(130deg, #122440, #101827);
+      border: 1px solid var(--border);
+      padding: 50px 25px;
+      text-align: center;
+      border-radius: 18px;
+    }
+
+    .contact-box h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(30px, 5vw, 42px);
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .social-links a {
+      color: var(--cyan);
+      font-size: 13px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 25px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Animation */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile */
+
+    @media(max-width: 768px) {
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #101827;
+        padding: 25px;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .about-grid,
+      .skills-grid,
+      .projects-grid,
+      .cert-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 550px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .about-text, .info-card {
+        padding: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <nav class="container">
+      <a href="#home" class="logo">ARAVIND<span class="gradient">.</span></a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero container" id="home">
+      <div class="hero-content reveal">
+        <div class="availability">● Open to Internship & Job Opportunities</div>
+
+        <h1>
+          Hi, I'm <span class="gradient">Aravind.</span>
+        </h1>
+
+        <h2>Data Analyst | AI/ML Enthusiast</h2>
+
+        <p>
+          I explore the power of data and artificial intelligence
+          to understand problems, discover meaningful insights
+          and develop intelligent solutions for real-world challenges.
+        </p>
+
+        <div class="buttons">
+          <a href="#projects" class="btn btn-primary">Explore My Projects ↗</a>
+          <a href="#contact" class="btn btn-secondary">Let's Connect</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span>01 / About Me</span>
+          <h2>Behind the <span class="gradient">Data</span></h2>
+        </div>
+
+        <div class="about-grid reveal">
+          <div class="about-text">
+            <p>
+              I'm Aravind, a Computer Science and Engineering student
+              at ACE Engineering College, passionate about Data Analytics,
+              Artificial Intelligence and Machine Learning.
+            </p>
+
+            <p>
+              I enjoy working with data, building analytical solutions
+              and exploring how AI can solve practical problems.
+              My experience includes Python, SQL, data visualization,
+              machine learning and web technologies.
+            </p>
+
+            <p>
+              Through internships, projects and open-source contributions,
+              I'm continuously developing my technical and problem-solving
+              abilities.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>Education & Interests</h3>
+            <p>🎓 B.Tech – Computer Science & Engineering</p>
+            <p>🏫 ACE Engineering College</p>
+            <p>📅 Graduation: 2027</p>
+            <p>💻 Data Analytics & AI/ML</p>
+            <p>📍 Telangana, India</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span>02 / Technical Expertise</span>
+          <h2>My <span class="gradient">Skillset</span></h2>
+          <p>Technologies and tools I work with.</p>
+        </div>
+
+        <div class="skills-grid">
+
+          <div class="skill-card reveal">
+            <div class="symbol">🐍</div>
+            <h3>Programming</h3>
+            <p>Python, SQL, Java, HTML, CSS, JavaScript</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="symbol">📊</div>
+            <h3>Data Analytics</h3>
+            <p>Excel, Power BI, Pandas, NumPy, EDA, Data Cleaning, Statistics</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="symbol">🤖</div>
+            <h3>AI & Machine Learning</h3>
+            <p>Machine Learning, NLP, RoBERTa, Generative AI, Evidence Retrieval</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="symbol">🗄️</div>
+            <h3>Databases</h3>
+            <p>MySQL, PostgreSQL, MongoDB</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="symbol">⚙️</div>
+            <h3>Tools & Platforms</h3>
+            <p>Git, GitHub, Jupyter Notebook, VS Code, Power BI</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="symbol">🌐</div>
+            <h3>Web Technologies</h3>
+            <p>HTML, CSS, JavaScript, React fundamentals</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span>03 / Professional Journey</span>
+          <h2>Experience & <span class="gradient">Internships</span></h2>
+        </div>
+
+        <div class="timeline">
+
+          <div class="experience-card reveal">
+            <h3>Applied AI & Green Skills Intern</h3>
+            <div class="company">1M1B | Microsoft & Government-supported initiative</div>
+            <p>
+              Worked on applied AI and sustainability-focused learning
+              activities, including environmental data analysis,
+              problem identification and smart systems design.
+            </p>
+          </div>
+
+          <div class="experience-card reveal">
+            <h3>Open Source Contributor</h3>
+            <div class="company">Pragament</div>
+            <p>
+              Contributed to the LibraryManager project, working on
+              student portal functionality, book reservations,
+              librarian workflows and due-date dashboard features.
+            </p>
+          </div>
+
+          <div class="experience-card reveal">
+            <h3>Data Analytics Intern</h3>
+            <div class="company">InAmigos Foundation</div>
+            <p>
+              Gained practical exposure to Excel-based data handling,
+              AI-assisted reporting and analytical tasks in an
+              NGO-focused environment.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span>04 / Selected Work</span>
+          <h2>Featured <span class="gradient">Projects</span></h2>
+          <p>Some of the problems I've explored and solutions I've built.</p>
+        </div>
+
+        <div class="projects-grid">
+
+          <div class="project-card reveal">
+            <div class="project-number">PROJECT 01</div>
+            <h3>Smart Spend</h3>
+            <p>
+              An AI-assisted expense and budget tracking project
+              focused on analyzing spending patterns, identifying
+              unnecessary expenses and supporting better financial decisions.
+            </p>
+
+            <div class="tags">
+              <span>Python</span>
+              <span>Pandas</span>
+              <span>SQL</span>
+              <span>Power BI</span>
+              <span>EDA</span>
+            </div>
+
+            <a href="https://github.com/CODE-CR7" target="_blank"
+               rel="noopener noreferrer" class="project-link">
+              Explore GitHub ↗
+            </a>
+          </div>
+
+          <div class="project-card reveal">
+            <div class="project-number">PROJECT 02</div>
+            <h3>Fake News Detection</h3>
+            <p>
+              An NLP-based fake news detection system using
+              RoBERTa and evidence retrieval to classify claims
+              and provide evidence-oriented analysis.
+            </p>
+
+            <div class="tags">
+              <span>Python</span>
+              <span>RoBERTa</span>
+              <span>NLP</span>
+              <span>Machine Learning</span>
+            </div>
+
+            <a href="https://github.com/CODE-CR7" target="_blank"
+               rel="noopener noreferrer" class="project-link">
+              Explore GitHub ↗
+            </a>
+          </div>
+
+          <div class="project-card reveal">
+            <div class="project-number">PROJECT 03</div>
+            <h3>LibraryManager</h3>
+            <p>
+              Contributed to an open-source library management
+              platform with student login, book reservations,
+              librarian approval workflows and due-date tracking.
+            </p>
+
+            <div class="tags">
+              <span>Web Development</span>
+              <span>Supabase</span>
+              <span>GitHub</span>
+              <span>Open Source</span>
+            </div>
+
+            <a href="https://github.com/CODE-CR7/html_library_tracker"
+               target="_blank" rel="noopener noreferrer" class="project-link">
+              View Repository ↗
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certificates">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span>05 / Continuous Learning</span>
+          <h2>Certifications & <span class="gradient">Learning</span></h2>
+        </div>
+
+        <div class="cert-list">
+
+          <div class="cert-card reveal">
+            <h3>Data Analytics Virtual Experience</h3>
+            <p>Deloitte – Forage</p>
+          </div>
+
+          <div class="cert-card reveal">
+            <h3>GenAI Data Analytics</h3>
+            <p>Tata – Forage</p>
+          </div>
+
+          <div class="cert-card reveal">
+            <h3>Python Programming</h3>
+            <p>Cisco</p>
+          </div>
+
+          <div class="cert-card reveal">
+            <h3>Google Cloud Skills Boost</h3>
+            <p>Cloud and AI learning activities</p>
+          </div>
+
+          <div class="cert-card reveal">
+            <h3>Microsoft Learning</h3>
+            <p>AI and technology learning credentials</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <h2>Let's Build Something <span class="gradient">Meaningful.</span></h2>
+          <p>
+            Interested in collaborating, discussing opportunities
+            or exploring innovative ideas? Let's connect.
+          </p>
+
+          <div class="buttons" style="justify-content:center">
+            <a href="https://www.linkedin.com/in/aravindpittaladata"
+               target="_blank" rel="noopener noreferrer"
+               class="btn btn-primary">Connect on LinkedIn ↗</a>
+
+            <a href="https://github.com/CODE-CR7"
+               target="_blank" rel="noopener noreferrer"
+               class="btn btn-secondary">GitHub ↗</a>
+          </div>
+
+          <div class="social-links">
+            <a href="https://github.com/CODE-CR7">GitHub</a>
+            <a href="https://www.linkedin.com/in/aravindpittaladata">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Aravind. Designed with passion and purpose.</p>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+      });
+    });
+
+    // Current year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // Scroll reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
+    });
+  </script>
+
+</body>
+</html>
